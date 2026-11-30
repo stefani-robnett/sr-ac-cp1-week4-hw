@@ -1,0 +1,811 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Assignment 4: intro to blender</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3f8705cc-ac5e-80e7-a257-c8cbd630b1aa" class="page sans"><header><h1 class="page-title" dir="auto">Assignment 4: intro to blender</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3f8705cc-ac5e-80c8-be38-f749622a594f" class="" dir="auto">Inspiration: Botero Still Life, in 3 dimensions</p><p id="3f9705cc-ac5e-8032-b10b-c77a638e2dc6" class="" dir="auto">
+</p><div id="3f9705cc-ac5e-808c-a676-fc257638c50c" class="column-list" data-notion-column-list="" dir="auto"><div id="3f9705cc-ac5e-80f6-8380-d62c64057c5a" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f8705cc-ac5e-80ba-985e-efc71b4917ef" class="image" data-notion-image="Assets/Screenshot_2026-10-12_at_5.30.25_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-12_at_5.30.25_PM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-12_at_5.30.25_PM.png"/></a></figure></div><div id="3f9705cc-ac5e-804d-9210-ea61f29bd046" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f8705cc-ac5e-805b-8511-c7b40a327b5e" class="image" data-notion-image="Assets/Screenshot_2026-10-12_at_5.30.07_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-12_at_5.30.07_PM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-12_at_5.30.07_PM.png"/></a></figure></div></div><figure id="3f9705cc-ac5e-80db-84af-da2291da4631" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_8.32.48_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_8.32.48_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-13_at_8.32.48_AM.png"/></a></figure><p id="3f8705cc-ac5e-80e5-a773-f9e8fcf6afa1" class="" dir="auto">Intro: </p><p id="3f8705cc-ac5e-80a6-9b52-d9f52cea8928" class="" dir="auto">Colombia’s most famous painter and sculpter is Fernando Botero. He’s most well known for his voluptuous forms he assigns to his subjects, whether they be a cat, a commisioned portrait of a wealthy family, sex worker, or a bunch of fruit.</p><p id="3f8705cc-ac5e-8028-880c-f0788c2b0068" class="" dir="auto">I love Botero’s work because his forms bring a sense of satisfaction and comical delight to every composition, and I thought to myself, how amazing would it be to live in Botero’s world? </p><p id="3f8705cc-ac5e-806a-bc4a-c0fd14bd6044" class="" dir="auto">
+</p><h2 id="3f9705cc-ac5e-801c-8fcf-d75715587be2" class="" dir="auto">My final renders</h2><figure id="3f9705cc-ac5e-80d2-a4fd-e0b94f78e392" class="image" data-notion-image="Assets/botero-render-1.png" dir="ltr"><a href="Assets/botero-render-1.png"><img style="width:704px" src="Assets/botero-render-1.png"/></a></figure><figure id="3f9705cc-ac5e-80b4-96d9-e5a83fd99464" class="image" data-notion-image="Assets/botero-render-2.png" dir="ltr"><a href="Assets/botero-render-2.png"><img style="width:704px" src="Assets/botero-render-2.png"/></a></figure><figure id="3f9705cc-ac5e-8060-a345-f619a37c1c96" class="image" data-notion-image="Assets/botero-render-3.png" dir="ltr"><a href="Assets/botero-render-3.png"><img style="width:704px" src="Assets/botero-render-3.png"/></a></figure><p id="3f9705cc-ac5e-8002-b7c2-eb7456ad48cd" class="" dir="auto">^I made a bunch of fruit but I struggled with the camera positioning at the end. </p><p id="3f9705cc-ac5e-809b-8c74-d2ffbe8a8861" class="" dir="auto">TBH my screenshots of my composition are far better than the renders turned out. I’ll need to practice camera and lighting, unfortunately. </p><p id="3f9705cc-ac5e-8005-bcb4-e487bf73857a" class="" dir="auto">
+</p><p id="3f9705cc-ac5e-80b5-9d76-ea6e543edfdc" class="" dir="auto">Here are the screenshots of the compositions….</p><div id="3f9705cc-ac5e-8032-960a-f0657a4d6816" class="column-list" data-notion-column-list="" dir="auto"><div id="3f9705cc-ac5e-803d-983a-eb7003e10f87" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f9705cc-ac5e-80e2-bd41-e7a62986ab68" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.11.49_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.11.49_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-14_at_12.11.49_AM.png"/></a></figure></div><div id="3f9705cc-ac5e-8039-af8e-e8932f9ddcbd" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f9705cc-ac5e-8045-8b19-c3ecdfab8ec5" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.12.01_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.12.01_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-14_at_12.12.01_AM.png"/></a></figure></div></div><hr id="3f9705cc-ac5e-80bb-adf1-c59bd6bdbd2f" dir="auto"/><p id="3f9705cc-ac5e-8046-bcbc-d18b2c1121a3" class="" dir="auto">
+</p><h2 id="3f9705cc-ac5e-8042-942e-e33b6aa659dd" class="" dir="auto">Process</h2><h3 id="3f8705cc-ac5e-804f-a98d-c2bada743d79" class="" dir="auto">Choosing my composition</h3><p id="3f8705cc-ac5e-8025-9e14-fdca32a8d8c2" class="" dir="auto">Rather than go for one of his infamous portraits or pictures of his cat, I figured I would start my blender journey with a simple sketch of a still-life. </p><p id="3f8705cc-ac5e-804e-a53f-e743649c33eb" class="" dir="auto">Ideally, I’ll be able to do a full indoor scene with an open window overlooking the Antioquia mountains, but worst comes to worst, I can put some fruit on a table and call it a day, and still get this rich experience of rendering some chubby fruit. </p><p id="3f9705cc-ac5e-80f7-b2de-f4dc5192b467" class="" dir="auto">Theses are s</p><h3 id="3f9705cc-ac5e-809b-9e8e-e218ba41e137" class="" dir="auto">My sketch</h3><figure id="3f9705cc-ac5e-80b8-80e7-ebe68dec3d6c" class="image" data-notion-image="Assets/IMG_2452.heic" dir="ltr"><a href="Assets/IMG_2452.heic"><img src="Assets/IMG_2452.heic"/></a></figure><p id="3f8705cc-ac5e-80ed-a9e5-c51aca1f68dc" class="" dir="auto">
+</p><p id="3f8705cc-ac5e-80b1-acf5-ca744f27e33d" class="" dir="auto">Approach: </p><ol type="1" id="3f8705cc-ac5e-80ef-8ded-cbffbc884bb2" class="numbered-list" start="1" dir="auto"><li>Plan composition<ol type="a" id="3f8705cc-ac5e-80df-b728-c890adfba480" class="numbered-list" start="1" dir="auto"><li>MVP: 2 banana, 1 pear, 3 apples/oranges (for botero they look almost the same they just have different skins)<ol type="i" id="3f8705cc-ac5e-80f5-a32c-f72652d95612" class="numbered-list" start="1" dir="auto"><li>Each object has 2 main forms that need to be attached: the fruit and the stem. </li></ol></li></ol></li></ol><ol type="1" id="3f8705cc-ac5e-802a-b3ae-d799003d3881" class="numbered-list" start="2" dir="auto"><li>Model each object with no skin to focus on form using low-poly technique using  <mark class="highlight-yellow" data-notion-highlight="yellow"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"> + add object mesh.</mark></mark><ol type="a" id="3f8705cc-ac5e-80d1-b8da-c44d5438df3c" class="numbered-list" start="1" dir="auto"><li>Banana</li></ol><ol type="a" id="3f8705cc-ac5e-8080-89e8-ca0c50729c73" class="numbered-list" start="2" dir="auto"><li>Then pair</li></ol><ol type="a" id="3f8705cc-ac5e-801f-ab4d-e3614fb96f05" class="numbered-list" start="3" dir="auto"><li>Then orange / apple (for botero the shapes look the same, just different skins)</li></ol><ol type="a" id="3f9705cc-ac5e-80d1-883b-f9e713994f99" class="numbered-list" start="4" dir="auto"><li>then bowl</li></ol><p id="3f8705cc-ac5e-8001-888f-fe98157d46eb" class="" dir="auto">*Side note: Learned I could create the shape using any of the following approaches<div class="indented"><ol type="1" id="3f8705cc-ac5e-80e4-ada3-fd7ca76ea22c" class="numbered-list" start="1" dir="auto"><li><mark class="highlight-yellow" data-notion-highlight="yellow"><mark class="highlight-yellow_background" data-notion-highlight="yellow_background"> + add object mesh</mark></mark></li></ol><ol type="1" id="3f8705cc-ac5e-8090-b08b-cc5f97204523" class="numbered-list" start="2" dir="auto"><li>Import free <a href="https://quixel.com/megascans/?category=3D%20asset&amp;search=fruit">megascan objects</a> (with skins, texture applied, realistic looking shapes applied)<ol type="a" id="3f8705cc-ac5e-80cb-a992-c0d1231deaaa" class="numbered-list" start="1" dir="auto"><li>This approach was appealing because I could just fatten the fruit, remove the skin, and apply a new skin, but I decided I wanted the experience of creating each shape and molding the object manually to get botero’s look and feel) </li></ol></li></ol><ol type="1" id="3f8705cc-ac5e-80b8-b7b8-f3ec457c9c4e" class="numbered-list" start="3" dir="auto"><li>Organic modeling (which I know nothing about). </li></ol></div></p></li></ol><ol type="1" id="3f8705cc-ac5e-80c8-9048-cadc9dfc6aea" class="numbered-list" start="3" dir="auto"><li>Create composition in bowl</li></ol><ol type="1" id="3f8705cc-ac5e-8063-ab42-df746d88d64d" class="numbered-list" start="4" dir="auto"><li>Add surfaces - all dark red, simple</li></ol><ol type="1" id="3f9705cc-ac5e-80f7-bcdd-e4f7dc556a96" class="numbered-list" start="5" dir="auto"><li>Create composition on surface</li></ol><ol type="1" id="3f9705cc-ac5e-80e5-a36b-c2f572391c1f" class="numbered-list" start="6" dir="auto"><li>Add camera</li></ol><ol type="1" id="3f9705cc-ac5e-80a3-a7c7-ebffe6f877eb" class="numbered-list" start="7" dir="auto"><li>Add lighting source</li></ol><p id="3f8705cc-ac5e-805c-b01e-f26a0c037769" class="" dir="auto">
+</p><p id="3f8705cc-ac5e-8063-9571-d8881ac056fa" class="" dir="auto">Object 1: Banana. </p><ol type="1" id="3f8705cc-ac5e-8046-b81a-fc55a269737e" class="numbered-list" start="1" dir="auto"><li>Add mesh cylinder</li></ol><ol type="1" id="3f8705cc-ac5e-8087-861f-dfaacbf477ce" class="numbered-list" start="2" dir="auto"><li>Select cylinder end surface. extrude sides to increase length. loop cut 3 x to make 4 specific segments. </li></ol><ol type="1" id="3f8705cc-ac5e-802b-b011-e76a15aa210b" class="numbered-list" start="3" dir="auto"><li>Create rough shape &amp; proportions of the banana segments. Bevel certain segments, merge by verticey to create points. <ol type="a" id="3f8705cc-ac5e-80ee-8fd7-de63f5990b36" class="numbered-list" start="1" dir="auto"><li>Beveled ends of fruit. </li></ol><ol type="a" id="3f8705cc-ac5e-8047-869e-eae321d8f225" class="numbered-list" start="2" dir="auto"><li>selected groups of edges on the round edge of the cylinder and scaled edges to create organic banana edge contours. </li></ol><ol type="a" id="3f8705cc-ac5e-8085-860a-dce8ba869ebf" class="numbered-list" start="3" dir="auto"><li>loop cut, move and rotate to make curved fruit</li></ol></li></ol><ol type="1" id="3f8705cc-ac5e-809d-9f4f-fda2b81a47bd" class="numbered-list" start="4" dir="auto"><li>Shape banana. Make it fatter, curved. </li></ol><ol type="1" id="3f8705cc-ac5e-8042-a476-fb9ea209cbca" class="numbered-list" start="5" dir="auto"><li>Merge by distance of fruit segments to create the banana realistic surfaces (5 sides irregular). Do the same with the stem if needed. </li></ol><div id="3f9705cc-ac5e-8003-85c8-fd22ad367f83" class="column-list" data-notion-column-list="" dir="auto"><div id="3f9705cc-ac5e-80e4-a1ed-dccc124719a5" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f9705cc-ac5e-808e-a28e-e101f52bd829" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_12.40.14_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_12.40.14_PM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-13_at_12.40.14_PM.png"/></a></figure></div><div id="3f9705cc-ac5e-8080-a264-fee7faf36b71" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3f9705cc-ac5e-805d-a1a4-ce3eb2dc9139" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_12.40.21_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_12.40.21_PM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-13_at_12.40.21_PM.png"/></a></figure></div></div><figure id="3f9705cc-ac5e-8032-b499-df9ff8c3e013" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.13.47_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.13.47_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-14_at_12.13.47_AM.png"/></a></figure><figure id="3f9705cc-ac5e-80c6-8918-da20e0cff85d" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.13.37_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.13.37_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-14_at_12.13.37_AM.png"/></a></figure><p id="3f8705cc-ac5e-8030-8b5c-ee4a5628d16d" class="" dir="auto">Tutorial that helped : <a href="https://www.youtube.com/watch?v=gt-E2kPs2hY&amp;list=PL0LADxPpmXN5Z5zQPQSHczcwv5dYNSniX&amp;index=20">https://www.youtube.com/watch?v=gt-E2kPs2hY&amp;list=PL0LADxPpmXN5Z5zQPQSHczcwv5dYNSniX&amp;index=20</a></p><p id="3f9705cc-ac5e-806d-a61c-cdba2d97bef1" class="" dir="auto">
+</p><p id="3f9705cc-ac5e-80c9-9c90-ec4086284442" class="" dir="auto">
+</p><p id="3f8705cc-ac5e-80bc-a941-e3fa4f570531" class="" dir="auto">Object 2: Pear</p><ol type="1" id="3f9705cc-ac5e-80a7-93b1-f71e5ff912ea" class="numbered-list" start="1" dir="auto"><li>Started by adding sphere. </li></ol><ol type="1" id="3f9705cc-ac5e-807b-ac9e-c775c2cc6c4e" class="numbered-list" start="2" dir="auto"><li>Extruded sides, resized and rotated. Repeated this step until I got a pear shape. </li></ol><ol type="1" id="3f9705cc-ac5e-800b-bfae-f11ee0115f3f" class="numbered-list" start="3" dir="auto"><li>Extruded stem, rotated outer circular surface to give stem some iregularity. </li></ol><ol type="1" id="3f9705cc-ac5e-807f-98af-f31548d3eee6" class="numbered-list" start="4" dir="auto"><li>Selected different vertices and edges and moved them to make the shape slightly irregular in certain areas.</li></ol><div id="3f9705cc-ac5e-80d8-b86f-e7a7c4eb518c" class="column-list" data-notion-column-list="" dir="auto"><div id="3f9705cc-ac5e-80ac-87e4-e1ba0f48a018" style="width:33.33333333333333%" class="column" data-notion-column-ratio="0.3333333333333333" dir="auto"><figure id="3f9705cc-ac5e-80de-b462-e40d90917050" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_3.37.16_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_3.37.16_PM.png"><img style="width:1110px" src="Assets/Screenshot_2026-10-13_at_3.37.16_PM.png"/></a></figure></div><div id="3f9705cc-ac5e-8062-bd16-f7f563566862" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3f9705cc-ac5e-80ff-8220-f0eb134e4a67" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_3.52.40_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_3.52.40_PM.png"><img style="width:497.9921875px" src="Assets/Screenshot_2026-10-13_at_3.52.40_PM.png"/></a></figure></div><div id="3f9705cc-ac5e-800c-a0ff-fdd0242e3a00" style="width:33.333333333333336%" class="column" data-notion-column-ratio="0.33333333333333337" dir="auto"><figure id="3f9705cc-ac5e-801d-b512-e364a2a78530" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_3.52.46_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_3.52.46_PM.png"><img style="width:1088px" src="Assets/Screenshot_2026-10-13_at_3.52.46_PM.png"/></a></figure></div></div><p id="3f9705cc-ac5e-80b8-9c8f-f1ee10c73350" class="" dir="auto">
+</p><p id="3f9705cc-ac5e-80ee-badb-ca0b12a6079a" class="" dir="auto">
+</p><p id="3f9705cc-ac5e-8037-b3c2-f44eba38dc13" class="" dir="auto"><strong>Object 3: Oranges</strong></p><p id="3f9705cc-ac5e-8052-bafe-e41634c1de83" class="" dir="auto">*honestly the oranges were really a very basic sphere with the top edge bevelled and extruded to get the stem. not much else worth describing. </p><p id="3f9705cc-ac5e-80f1-9757-ef276bef6789" class="" dir="auto">
+</p><p id="3f9705cc-ac5e-8014-9d41-d33b9cfc5292" class="" dir="auto">
+</p><p id="3f9705cc-ac5e-802e-8517-c7849999a9d3" class="" dir="auto"><strong>Object 4: Bowl</strong></p><ol type="1" id="3f9705cc-ac5e-80d2-a72c-d8a9f0e425c8" class="numbered-list" start="1" dir="auto"><li>Created cylinder for the base, resized surface and extruded to get a more conical sphere shape.</li></ol><ol type="1" id="3f9705cc-ac5e-80f1-8826-e2edf7b853f7" class="numbered-list" start="2" dir="auto"><li>Added an additional sphere, resized to make the bowl proportion. <ol type="a" id="3f9705cc-ac5e-800a-94ed-fe0abb68cd55" class="numbered-list" start="1" dir="auto"><li>lasso cut below the lower half of the sphere along the x axis. </li></ol><ol type="a" id="3f9705cc-ac5e-8010-8ed1-f16104a1d0bd" class="numbered-list" start="2" dir="auto"><li>Selected surfaces using lasso, delete surfaces to make concave shape. </li></ol></li></ol><figure id="3f9705cc-ac5e-8060-92ac-ff702cf9ae19" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.14.19_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.14.19_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-14_at_12.14.19_AM.png"/></a></figure><figure id="3f9705cc-ac5e-80b1-aa09-ca0ca3ab02bd" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.14.08_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.14.08_AM.png"><img style="width:703.984375px" src="Assets/Screenshot_2026-10-14_at_12.14.08_AM.png"/></a></figure><p id="3f9705cc-ac5e-803b-80ee-dab856e8e6b0" class="" dir="auto">
+</p><p id="3f8705cc-ac5e-8024-9ddf-ecf466540a86" class="" dir="auto"><strong>Creating the composition.</strong></p><p id="3f9705cc-ac5e-8030-bf50-c3e28801db86" class="" dir="auto">Oranges in the bowl</p><figure id="3f9705cc-ac5e-8006-b9b1-c806e3b409a4" class="image" data-notion-image="Assets/Screenshot_2026-10-13_at_11.06.38_PM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-13_at_11.06.38_PM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-13_at_11.06.38_PM.png"/></a></figure><figure id="3f9705cc-ac5e-80a3-a568-ca57f9f0a256" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.12.18_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.12.18_AM.png"><img style="width:703.9921875px" src="Assets/Screenshot_2026-10-14_at_12.12.18_AM.png"/></a></figure><figure id="3f9705cc-ac5e-8048-a96e-e2af47c6f29f" class="image" data-notion-image="Assets/Screenshot_2026-10-14_at_12.12.09_AM.png" dir="ltr"><a href="Assets/Screenshot_2026-10-14_at_12.12.09_AM.png"><img style="width:703.984375px" src="Assets/Screenshot_2026-10-14_at_12.12.09_AM.png"/></a></figure><p id="3f9705cc-ac5e-802a-9e17-daa0be34c71c" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
